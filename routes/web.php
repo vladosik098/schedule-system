@@ -1,7 +1,56 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WykladowcaController;
+use App\Http\Controllers\KierunekController;
+use App\Http\Controllers\GrupaController;
+use App\Http\Controllers\SalaController;
+use App\Http\Controllers\DostepnoscWykladowcyController;
+use App\Http\Controllers\PrzedmiotController;
 
+Route::resource('kierunki', KierunekController::class);
+Route::resource('grupy', GrupaController::class);
+Route::resource('wykladowcy', WykladowcaController::class);
+Route::resource('sale', SalaController::class);
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('dashboard');
+})->name('dashboard');
+Route::get(
+    '/wykladowcy/{id}/dostepnosc/create',
+    [DostepnoscWykladowcyController::class, 'create']
+)->name('dostepnosc.create');
+
+Route::post(
+    '/dostepnosc/store',
+    [DostepnoscWykladowcyController::class, 'store']
+)->name('dostepnosc.store');
+Route::get(
+    '/wykladowcy/{id}/dostepnosc',
+    [DostepnoscWykladowcyController::class, 'index']
+)->name('dostepnosc.index');
+Route::get(
+    '/dostepnosc/{id}/edit',
+    [DostepnoscWykladowcyController::class, 'edit']
+)->name('dostepnosc.edit');
+
+Route::put(
+    '/dostepnosc/{id}',
+    [DostepnoscWykladowcyController::class, 'update']
+)->name('dostepnosc.update');
+
+Route::delete(
+    '/dostepnosc/{id}',
+    [DostepnoscWykladowcyController::class, 'destroy']
+)->name('dostepnosc.destroy');
+Route::resource('przedmioty', PrzedmiotController::class);
+Route::get('/wykladowcy/{id}/plan', [WykladowcaController::class, 'plan'])
+    ->name('wykladowcy.plan');
+Route::get('/grupy/{id}/plan', [GrupaController::class, 'plan'])
+    ->name('grupy.plan');
+Route::get('/sale/{id}/plan', [SalaController::class, 'plan'])
+    ->name('sale.plan');
+Route::post(
+    '/przedmioty/{id}/copy',
+    [PrzedmiotController::class, 'copy']
+)->name('przedmioty.copy');
+

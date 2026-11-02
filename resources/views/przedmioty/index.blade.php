@@ -1,0 +1,82 @@
+@extends('layouts.app')
+@section('title', 'Przedmioty')
+@section('breadcrumb', 'Przedmioty')
+@section('content')
+
+<div class="page-title">Lista przedmiotów</div>
+<div class="page-subtitle">Zarządzaj planem zajęć</div>
+
+<div class="page-toolbar">
+    <a href="{{ route('przedmioty.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Dodaj przedmiot</a>
+</div>
+
+<div class="filter-bar">
+    <form method="GET" action="{{ route('przedmioty.index') }}">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Szukaj po nazwie</label>
+                <input type="text" name="szukaj" class="form-control" placeholder="np. PZS, ENG..." value="{{ request('szukaj') }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Filtruj po dniu</label>
+                <select name="dzien" class="form-control">
+                    <option value="">Wszystkie dni</option>
+                    <option value="Poniedziałek" {{ request('dzien') == 'Poniedziałek' ? 'selected' : '' }}>Poniedziałek</option>
+                    <option value="Wtorek" {{ request('dzien') == 'Wtorek' ? 'selected' : '' }}>Wtorek</option>
+                    <option value="Środa" {{ request('dzien') == 'Środa' ? 'selected' : '' }}>Środa</option>
+                    <option value="Czwartek" {{ request('dzien') == 'Czwartek' ? 'selected' : '' }}>Czwartek</option>
+                    <option value="Piątek" {{ request('dzien') == 'Piątek' ? 'selected' : '' }}>Piątek</option>
+                </select>
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Szukaj</button>
+                <a href="{{ route('przedmioty.index') }}" class="btn btn-secondary">Wyczyść</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="dark-card p-0" style="overflow:hidden;">
+    <table class="dark-table">
+        <thead>
+            <tr>
+                <th>Nazwa</th>
+                <th>Typ</th>
+                <th>Wykładowca</th>
+                <th>Sala</th>
+                <th>Kierunek</th>
+                <th>Dzień</th>
+                <th>Czas</th>
+                <th style="width:180px;">Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($przedmioty as $p)
+            <tr>
+                <td style="font-weight:500;">{{ $p->nazwa }}</td>
+                <td><span style="background:rgba(99,102,241,.2);color:#a5b4fc;padding:.2rem .55rem;border-radius:5px;font-size:.75rem;font-weight:600;">{{ $p->typ }}</span></td>
+                <td>{{ $p->wykladowca->imie }} {{ $p->wykladowca->nazwisko }}</td>
+                <td>{{ $p->sala->nazwa }}</td>
+                <td>{{ $p->kierunek->nazwa }}</td>
+                <td>{{ $p->dzien }}</td>
+                <td style="font-variant-numeric:tabular-nums;color:#a5b4fc;">
+                    {{ \Carbon\Carbon::parse($p->od)->format('H:i') }} – {{ \Carbon\Carbon::parse($p->do)->format('H:i') }}
+                </td>
+                <td>
+                    <a href="{{ route('przedmioty.edit', $p->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                    <form action="{{ route('przedmioty.destroy', $p->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn btn-danger btn-sm">Del</button>
+                    </form>
+                    <form action="{{ route('przedmioty.copy', $p->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        <button class="btn btn-secondary btn-sm">Kopiuj</button>
+                    </form>
+                </td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+@endsection
