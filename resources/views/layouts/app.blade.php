@@ -414,6 +414,11 @@
             <i class="bi bi-door-open"></i> Sale
         </a>
 
+        <a href="{{ route('semestry.index') }}"
+           class="sidebar-link {{ Request::is('semestry*') ? 'active' : '' }}">
+            <i class="bi bi-calendar2-range"></i> Semestry
+        </a>
+
         <div class="nav-section-label">Plan</div>
 
         <a href="{{ route('przedmioty.index') }}"

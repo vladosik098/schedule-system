@@ -71,6 +71,21 @@
     <div class="col-md-4">
         <div class="dark-card h-100 d-flex flex-column">
             <div class="d-flex align-items-center gap-3 mb-3">
+                <div style="width:42px;height:42px;background:rgba(168,85,247,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                    <i class="bi bi-calendar2-range" style="color:#c084fc;font-size:1.2rem;"></i>
+                </div>
+                <div>
+                    <div style="font-size:.75rem;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Moduł</div>
+                    <div style="font-size:1rem;font-weight:700;color:#f1f5f9;">Semestry</div>
+                </div>
+            </div>
+            <a href="{{ route('semestry.index') }}" class="btn btn-primary mt-auto">Przejdź <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dark-card h-100 d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-3">
                 <div style="width:42px;height:42px;background:rgba(14,165,233,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;">
                     <i class="bi bi-grid-3x3-gap" style="color:#38bdf8;font-size:1.2rem;"></i>
                 </div>

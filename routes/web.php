@@ -7,11 +7,13 @@ use App\Http\Controllers\GrupaController;
 use App\Http\Controllers\SalaController;
 use App\Http\Controllers\DostepnoscWykladowcyController;
 use App\Http\Controllers\PrzedmiotController;
+use App\Http\Controllers\SemestrController;
 
 Route::resource('kierunki', KierunekController::class);
 Route::resource('grupy', GrupaController::class);
 Route::resource('wykladowcy', WykladowcaController::class);
 Route::resource('sale', SalaController::class);
+Route::resource('semestry', SemestrController::class);
 Route::get('/', function () {
     return view('dashboard');
 })->name('dashboard');
