@@ -44,13 +44,21 @@ Route::delete(
     '/dostepnosc/{id}',
     [DostepnoscWykladowcyController::class, 'destroy']
 )->name('dostepnosc.destroy');
+Route::get('/przedmioty/export-pdf', [PrzedmiotController::class, 'exportPdf'])
+    ->name('przedmioty.export-pdf');
 Route::resource('przedmioty', PrzedmiotController::class);
 Route::get('/wykladowcy/{id}/plan', [WykladowcaController::class, 'plan'])
     ->name('wykladowcy.plan');
+Route::get('/wykladowcy/{id}/plan/export-pdf', [WykladowcaController::class, 'exportPdf'])
+    ->name('wykladowcy.plan.export-pdf');
 Route::get('/grupy/{id}/plan', [GrupaController::class, 'plan'])
     ->name('grupy.plan');
+Route::get('/grupy/{id}/plan/export-pdf', [GrupaController::class, 'exportPdf'])
+    ->name('grupy.plan.export-pdf');
 Route::get('/sale/{id}/plan', [SalaController::class, 'plan'])
     ->name('sale.plan');
+Route::get('/sale/{id}/plan/export-pdf', [SalaController::class, 'exportPdf'])
+    ->name('sale.plan.export-pdf');
 Route::post(
     '/przedmioty/{id}/copy',
     [PrzedmiotController::class, 'copy']

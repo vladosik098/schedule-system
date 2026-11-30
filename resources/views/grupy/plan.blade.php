@@ -6,8 +6,9 @@
 <div class="page-title">Plan grupy – {{ $grupa->nazwa }}</div>
 <div class="page-subtitle">Harmonogram zajęć grupy</div>
 
-<div class="page-toolbar">
+<div class="page-toolbar d-flex gap-2">
     <a href="{{ route('grupy.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Powrót</a>
+    <a href="{{ route('grupy.plan.export-pdf', array_merge(['id' => $grupa->id], request()->query())) }}" class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> Eksportuj do PDF</a>
 </div>
 
 <div class="filter-bar mb-3">

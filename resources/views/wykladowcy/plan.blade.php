@@ -6,8 +6,9 @@
 <div class="page-title">Plan zajęć – {{ $wykladowca->imie }} {{ $wykladowca->nazwisko }}</div>
 <div class="page-subtitle">Harmonogram zajęć wykładowcy</div>
 
-<div class="page-toolbar">
+<div class="page-toolbar d-flex gap-2">
     <a href="{{ route('wykladowcy.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Powrót</a>
+    <a href="{{ route('wykladowcy.plan.export-pdf', array_merge(['id' => $wykladowca->id], request()->query())) }}" class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> Eksportuj do PDF</a>
 </div>
 
 <div class="filter-bar mb-3">

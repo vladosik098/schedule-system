@@ -6,8 +6,9 @@
 <div class="page-title">Lista przedmiotów</div>
 <div class="page-subtitle">Zarządzaj planem zajęć</div>
 
-<div class="page-toolbar">
+<div class="page-toolbar d-flex gap-2">
     <a href="{{ route('przedmioty.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Dodaj przedmiot</a>
+    <a href="{{ route('przedmioty.export-pdf', request()->query()) }}" class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> Eksportuj do PDF</a>
 </div>
 
 <div class="filter-bar">

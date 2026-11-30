@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Sala;
 use App\Models\Przedmiot;
 use App\Models\Semestr;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class SalaController extends Controller
@@ -100,5 +101,27 @@ public function destroy($id)
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
         return view('sale.plan', compact('sala', 'zajecia', 'semestry'));
+    }
+
+    public function exportPdf(Request $request, $id)
+    {
+        $sala = Sala::findOrFail($id);
+        $query = Przedmiot::where('sala_id', $id);
+
+        if ($request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+        }
+
+        $zajecia = $query->with(['wykladowca', 'grupa', 'semestr'])->orderBy('dzien')->orderBy('od')->get();
+        $semestr = $request->filled('semestr_id') ? Semestr::find($request->semestr_id) : null;
+
+        $pdf = Pdf::loadView('pdf.plan', [
+            'tytul' => 'Plan Zajęć Sali',
+            'podtytul' => 'Sala: ' . $sala->nazwa . ($sala->pojemnosc ? ' (Pojemność: ' . $sala->pojemnosc . ')' : ''),
+            'zajecia' => $zajecia,
+            'semestr' => $semestr,
+        ]);
+
+        return $pdf->download('plan-sala-' . str_replace(' ', '_', $sala->nazwa) . '.pdf');
     }
 }

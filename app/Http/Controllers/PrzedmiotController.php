@@ -10,6 +10,7 @@ use App\Models\Kierunek;
 use App\Models\DostepnoscWykladowcy;
 use App\Models\Grupa;
 use App\Models\Semestr;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PrzedmiotController extends Controller
 {
@@ -339,5 +340,32 @@ public function copy($id)
         'przedmioty.edit',
         $nowyPrzedmiot->id
     );
+}
+
+public function exportPdf(Request $request)
+{
+    $query = Przedmiot::with(['wykladowca', 'sala', 'kierunek', 'grupa', 'semestr']);
+
+    if ($request->filled('dzien')) {
+        $query->where('dzien', $request->dzien);
+    }
+    if ($request->filled('szukaj')) {
+        $query->where('nazwa', 'like', '%' . $request->szukaj . '%');
+    }
+    if ($request->filled('semestr_id')) {
+        $query->where('semestr_id', $request->semestr_id);
+    }
+
+    $zajecia = $query->orderBy('dzien')->orderBy('od')->get();
+    $semestr = $request->filled('semestr_id') ? Semestr::find($request->semestr_id) : null;
+
+    $pdf = Pdf::loadView('pdf.plan', [
+        'tytul' => 'Plan Zajęć',
+        'podtytul' => 'Ogólny wykaz przedmiotów i zajęć',
+        'zajecia' => $zajecia,
+        'semestr' => $semestr,
+    ]);
+
+    return $pdf->download('plan-zajec.pdf');
 }
 }

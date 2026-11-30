@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Wykladowca;
 use App\Models\Semestr;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class WykladowcaController extends Controller
 {
@@ -88,5 +89,28 @@ public function index()
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
         return view('wykladowcy.plan', compact('wykladowca', 'zajecia', 'semestry'));
+    }
+
+    public function exportPdf(Request $request, $id)
+    {
+        $wykladowca = Wykladowca::findOrFail($id);
+        $query = $wykladowca->przedmioty();
+
+        if ($request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+        }
+
+        $zajecia = $query->with(['grupa', 'sala', 'semestr'])->orderBy('dzien')->orderBy('od')->get();
+        $semestr = $request->filled('semestr_id') ? Semestr::find($request->semestr_id) : null;
+
+        $pdf = Pdf::loadView('pdf.plan', [
+            'tytul' => 'Plan Zajęć Wykładowcy',
+            'podtytul' => $wykladowca->imie . ' ' . $wykladowca->nazwisko,
+            'zajecia' => $zajecia,
+            'semestr' => $semestr,
+            'dodatkoweInfo' => 'Wykładowca: ' . $wykladowca->imie . ' ' . $wykladowca->nazwisko . ($wykladowca->email ? ' (' . $wykladowca->email . ')' : ''),
+        ]);
+
+        return $pdf->download('plan-' . str_replace(' ', '_', $wykladowca->nazwisko) . '.pdf');
     }
 }

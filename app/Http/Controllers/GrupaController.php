@@ -4,6 +4,7 @@ use App\Models\Grupa;
 use App\Models\Kierunek;
 use App\Models\Przedmiot;
 use App\Models\Semestr;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 use Illuminate\Http\Request;
 
@@ -90,5 +91,28 @@ class GrupaController extends Controller
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
         return view('grupy.plan', compact('grupa', 'zajecia', 'semestry'));
+    }
+
+    public function exportPdf(Request $request, $id)
+    {
+        $grupa = Grupa::with('kierunek')->findOrFail($id);
+        $query = Przedmiot::where('grupa_id', $id);
+
+        if ($request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+        }
+
+        $zajecia = $query->with(['wykladowca', 'sala', 'semestr'])->orderBy('dzien')->orderBy('od')->get();
+        $semestr = $request->filled('semestr_id') ? Semestr::find($request->semestr_id) : null;
+
+        $pdf = Pdf::loadView('pdf.plan', [
+            'tytul' => 'Plan Zajęć Grupy',
+            'podtytul' => 'Grupa: ' . $grupa->nazwa . ($grupa->kierunek ? ' (' . $grupa->kierunek->nazwa . ')' : ''),
+            'zajecia' => $zajecia,
+            'semestr' => $semestr,
+            'dodatkoweInfo' => 'Kierunek: ' . ($grupa->kierunek ? $grupa->kierunek->nazwa : '—'),
+        ]);
+
+        return $pdf->download('plan-grupa-' . str_replace(' ', '_', $grupa->nazwa) . '.pdf');
     }
 }
