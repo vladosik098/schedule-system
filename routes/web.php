@@ -14,6 +14,8 @@ Route::resource('grupy', GrupaController::class);
 Route::resource('wykladowcy', WykladowcaController::class);
 Route::resource('sale', SalaController::class);
 Route::post('/semestry/{id}/aktywuj', [SemestrController::class, 'ustawAktywny'])->name('semestry.aktywuj');
+Route::post('/semestry/{id}/archiwizuj', [SemestrController::class, 'archiwizuj'])->name('semestry.archiwizuj');
+Route::post('/semestry/{id}/przywroc', [SemestrController::class, 'przywroc'])->name('semestry.przywroc');
 Route::resource('semestry', SemestrController::class);
 Route::get('/', function () {
     return view('dashboard');

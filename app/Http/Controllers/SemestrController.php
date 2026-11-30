@@ -10,13 +10,26 @@ class SemestrController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')
-            ->orderBy('id', 'desc')
-            ->get();
+        $zakladka = $request->get('zakladka', 'biezace');
 
-        return view('semestry.index', compact('semestry'));
+        $query = Semestr::withCount('przedmioty')
+            ->orderBy('data_rozpoczecia', 'desc')
+            ->orderBy('id', 'desc');
+
+        if ($zakladka === 'archiwum') {
+            $query->where('czy_zarchiwizowany', true);
+        } else {
+            $query->where('czy_zarchiwizowany', false);
+        }
+
+        $semestry = $query->get();
+
+        $licznikBiezace = Semestr::where('czy_zarchiwizowany', false)->count();
+        $licznikArchiwum = Semestr::where('czy_zarchiwizowany', true)->count();
+
+        return view('semestry.index', compact('semestry', 'zakladka', 'licznikBiezace', 'licznikArchiwum'));
     }
 
     /**
@@ -116,6 +129,30 @@ class SemestrController extends Controller
 
         return redirect()->route('semestry.index')
             ->with('success', 'Semestr "' . $semestr->nazwa . '" został pomyślnie ustawiony jako aktywny.');
+    }
+
+    /**
+     * Archive the specified semester.
+     */
+    public function archiwizuj(string $id)
+    {
+        $semestr = Semestr::findOrFail($id);
+        $semestr->archiwizuj();
+
+        return redirect()->back()
+            ->with('success', 'Semestr "' . $semestr->nazwa . '" został zarchiwizowany.');
+    }
+
+    /**
+     * Restore the specified semester from archive.
+     */
+    public function przywroc(string $id)
+    {
+        $semestr = Semestr::findOrFail($id);
+        $semestr->przywroc();
+
+        return redirect()->back()
+            ->with('success', 'Semestr "' . $semestr->nazwa . '" został przywrócony z archiwum.');
     }
 
     /**

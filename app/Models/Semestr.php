@@ -39,4 +39,29 @@ class Semestr extends Model
         static::where('id', '!=', $this->id)->update(['czy_aktywny' => false]);
         $this->update(['czy_aktywny' => true, 'czy_zarchiwizowany' => false]);
     }
+
+    public function archiwizuj()
+    {
+        $this->update([
+            'czy_zarchiwizowany' => true,
+            'czy_aktywny' => false,
+        ]);
+    }
+
+    public function przywroc()
+    {
+        $this->update([
+            'czy_zarchiwizowany' => false,
+        ]);
+    }
+
+    public function scopeBiezace($query)
+    {
+        return $query->where('czy_zarchiwizowany', false);
+    }
+
+    public function scopeZarchiwizowane($query)
+    {
+        return $query->where('czy_zarchiwizowany', true);
+    }
 }

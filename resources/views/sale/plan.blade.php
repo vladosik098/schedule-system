@@ -20,7 +20,7 @@
                     <option value="all" {{ request('semestr_id') === 'all' ? 'selected' : '' }}>Wszystkie semestry</option>
                     @foreach($semestry as $sem)
                         <option value="{{ $sem->id }}" {{ (request('semestr_id') == $sem->id || (!request()->has('semestr_id') && $sem->czy_aktywny)) ? 'selected' : '' }}>
-                            {{ $sem->nazwa }} {{ $sem->czy_aktywny ? '★ (Aktywny)' : '' }}
+                            {{ $sem->nazwa }} {{ $sem->czy_aktywny ? '★ (Aktywny)' : '' }} {{ $sem->czy_zarchiwizowany ? '(Archiwum)' : '' }}
                         </option>
                     @endforeach
                 </select>
