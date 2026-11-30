@@ -35,11 +35,19 @@ public function index()
         );
     }
 
+    if (request('semestr_id')) {
+        $przedmioty->where(
+            'semestr_id',
+            request('semestr_id')
+        );
+    }
+
     $przedmioty = $przedmioty->get();
+    $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
     return view(
         'przedmioty.index',
-        compact('przedmioty')
+        compact('przedmioty', 'semestry')
     );
 }
     /**

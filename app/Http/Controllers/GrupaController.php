@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 use App\Models\Grupa;
 use App\Models\Kierunek;
 use App\Models\Przedmiot;
+use App\Models\Semestr;
 
 use Illuminate\Http\Request;
 
@@ -75,12 +76,19 @@ class GrupaController extends Controller
 
     return redirect('/grupy');
     }
-    public function plan($id)
-{
-    $grupa = Grupa::findOrFail($id);
+    public function plan(Request $request, $id)
+    {
+        $grupa = Grupa::findOrFail($id);
 
-    $zajecia = Przedmiot::where('grupa_id', $id)->get();
+        $query = Przedmiot::where('grupa_id', $id);
 
-    return view('grupy.plan', compact('grupa', 'zajecia'));
-}
+        if ($request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+        }
+
+        $zajecia = $query->with(['wykladowca', 'sala', 'semestr'])->get();
+        $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
+
+        return view('grupy.plan', compact('grupa', 'zajecia', 'semestry'));
+    }
 }

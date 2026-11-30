@@ -10,11 +10,33 @@
     <a href="{{ route('wykladowcy.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Powrót</a>
 </div>
 
+<div class="filter-bar mb-3">
+    <form method="GET" action="{{ route('wykladowcy.plan', $wykladowca->id) }}">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Filtruj po semestrze</label>
+                <select name="semestr_id" class="form-control" onchange="this.form.submit()">
+                    <option value="">Wszystkie semestry</option>
+                    @foreach($semestry as $sem)
+                        <option value="{{ $sem->id }}" {{ request('semestr_id') == $sem->id ? 'selected' : '' }}>
+                            {{ $sem->nazwa }} {{ $sem->czy_aktywny ? '★ (Aktywny)' : '' }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-auto">
+                <a href="{{ route('wykladowcy.plan', $wykladowca->id) }}" class="btn btn-secondary">Wyczyść</a>
+            </div>
+        </div>
+    </form>
+</div>
+
 <div class="plan-table-wrap">
     <table class="dark-table">
         <thead>
             <tr>
                 <th>Przedmiot</th>
+                <th>Semestr</th>
                 <th>Grupa</th>
                 <th>Sala</th>
                 <th>Dzień</th>
@@ -22,17 +44,24 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($zajecia as $zajecie)
+            @forelse($zajecia as $zajecie)
             <tr>
                 <td>{{ $zajecie->nazwa }}</td>
-                <td>{{ $zajecie->grupa->nazwa }}</td>
-                <td>{{ $zajecie->sala->nazwa }}</td>
+                <td>{{ $zajecie->semestr ? $zajecie->semestr->nazwa : '—' }}</td>
+                <td>{{ $zajecie->grupa ? $zajecie->grupa->nazwa : '—' }}</td>
+                <td>{{ $zajecie->sala ? $zajecie->sala->nazwa : '—' }}</td>
                 <td>{{ $zajecie->dzien }}</td>
                 <td style="font-variant-numeric:tabular-nums;color:#a5b4fc;">
                     {{ \Carbon\Carbon::parse($zajecie->od)->format('H:i') }} – {{ \Carbon\Carbon::parse($zajecie->do)->format('H:i') }}
                 </td>
             </tr>
-            @endforeach
+            @empty
+            <tr>
+                <td colspan="6" class="text-center py-4" style="color:#64748b;">
+                    Brak zajęć dla wybranego semestru.
+                </td>
+            </tr>
+            @endforelse
         </tbody>
     </table>
 </div>

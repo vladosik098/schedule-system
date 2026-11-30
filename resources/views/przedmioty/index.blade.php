@@ -28,6 +28,17 @@
                     <option value="Piątek" {{ request('dzien') == 'Piątek' ? 'selected' : '' }}>Piątek</option>
                 </select>
             </div>
+            <div class="col-md-3">
+                <label class="form-label">Filtruj po semestrze</label>
+                <select name="semestr_id" class="form-control">
+                    <option value="">Wszystkie semestry</option>
+                    @foreach($semestry as $sem)
+                        <option value="{{ $sem->id }}" {{ request('semestr_id') == $sem->id ? 'selected' : '' }}>
+                            {{ $sem->nazwa }} {{ $sem->czy_aktywny ? '★ (Aktywny)' : '' }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
             <div class="col-md-auto">
                 <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Szukaj</button>
                 <a href="{{ route('przedmioty.index') }}" class="btn btn-secondary">Wyczyść</a>

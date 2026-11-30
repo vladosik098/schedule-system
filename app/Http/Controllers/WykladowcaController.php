@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Wykladowca;
+use App\Models\Semestr;
 
 class WykladowcaController extends Controller
 {
@@ -73,12 +74,19 @@ public function index()
 
     return redirect('/wykladowcy');
     }
-    public function plan($id)
-{
-    $wykladowca = Wykladowca::findOrFail($id);
+    public function plan(Request $request, $id)
+    {
+        $wykladowca = Wykladowca::findOrFail($id);
 
-    $zajecia = $wykladowca->przedmioty;
+        $query = $wykladowca->przedmioty();
 
-    return view('wykladowcy.plan', compact('wykladowca', 'zajecia'));
-}
+        if ($request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+        }
+
+        $zajecia = $query->with(['grupa', 'sala', 'semestr'])->get();
+        $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
+
+        return view('wykladowcy.plan', compact('wykladowca', 'zajecia', 'semestry'));
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Sala;
 use App\Models\Przedmiot;
+use App\Models\Semestr;
 use Illuminate\Http\Request;
 
 class SalaController extends Controller
@@ -85,12 +86,19 @@ public function destroy($id)
     return redirect()->route('sale.index');
 }
 
-    public function plan($id)
+    public function plan(Request $request, $id)
     {
         $sala = Sala::findOrFail($id);
 
-        $zajecia = Przedmiot::where('sala_id', $id)->get();
+        $query = Przedmiot::where('sala_id', $id);
 
-        return view('sale.plan', compact('sala', 'zajecia'));
+        if ($request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+        }
+
+        $zajecia = $query->with(['wykladowca', 'grupa', 'semestr'])->get();
+        $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
+
+        return view('sale.plan', compact('sala', 'zajecia', 'semestry'));
     }
 }
