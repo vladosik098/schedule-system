@@ -45,6 +45,7 @@
                 <th>Wykładowca</th>
                 <th>Sala</th>
                 <th>Kierunek</th>
+                <th>Semestr</th>
                 <th>Dzień</th>
                 <th>Czas</th>
                 <th style="width:180px;">Akcje</th>
@@ -58,6 +59,13 @@
                 <td>{{ $p->wykladowca->imie }} {{ $p->wykladowca->nazwisko }}</td>
                 <td>{{ $p->sala->nazwa }}</td>
                 <td>{{ $p->kierunek->nazwa }}</td>
+                <td>
+                    @if($p->semestr)
+                        <span style="color:#e2e8f0;">{{ $p->semestr->nazwa }}</span>
+                    @else
+                        <span style="color:#64748b;">—</span>
+                    @endif
+                </td>
                 <td>{{ $p->dzien }}</td>
                 <td style="font-variant-numeric:tabular-nums;color:#a5b4fc;">
                     {{ \Carbon\Carbon::parse($p->od)->format('H:i') }} – {{ \Carbon\Carbon::parse($p->do)->format('H:i') }}

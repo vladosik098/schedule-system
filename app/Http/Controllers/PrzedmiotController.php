@@ -9,6 +9,7 @@ use App\Models\Sala;
 use App\Models\Kierunek;
 use App\Models\DostepnoscWykladowcy;
 use App\Models\Grupa;
+use App\Models\Semestr;
 
 class PrzedmiotController extends Controller
 {
@@ -17,7 +18,7 @@ class PrzedmiotController extends Controller
      */
 public function index()
 {
-    $przedmioty = Przedmiot::query();
+    $przedmioty = Przedmiot::with(['wykladowca', 'sala', 'kierunek', 'grupa', 'semestr']);
 
     if (request('dzien')) {
         $przedmioty->where(
@@ -50,6 +51,7 @@ public function create()
     $sale = Sala::all();
     $kierunki = Kierunek::all();
     $grupy = Grupa::all();
+    $semestry = Semestr::where('czy_zarchiwizowany', false)->get();
 
     return view(
         'przedmioty.create',
@@ -57,7 +59,8 @@ public function create()
             'wykladowcy',
             'sale',
             'kierunki',
-            'grupy'
+            'grupy',
+            'semestry'
         )
     );
 }
@@ -136,6 +139,8 @@ public function store(Request $request)
 
     'grupa_id' => $request->grupa_id,
 
+    'semestr_id' => $request->semestr_id,
+
     'dzien' => $request->dzien,
 
     'od' => $request->od,
@@ -169,6 +174,8 @@ public function edit($id)
 
     $grupy = Grupa::all();
 
+    $semestry = Semestr::where('czy_zarchiwizowany', false)->get();
+
     return view(
         'przedmioty.edit',
         compact(
@@ -176,7 +183,8 @@ public function edit($id)
             'wykladowcy',
             'sale',
             'kierunki',
-            'grupy'
+            'grupy',
+            'semestry'
         )
     );
 }
@@ -287,6 +295,8 @@ public function update(Request $request, $id)
         'kierunek_id' => $request->kierunek_id,
 
         'grupa_id' => $request->grupa_id,
+
+        'semestr_id' => $request->semestr_id,
 
         'dzien' => $request->dzien,
 

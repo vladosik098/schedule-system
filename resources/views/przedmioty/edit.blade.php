@@ -80,6 +80,17 @@
                     @endforeach
                 </select>
             </div>
+            <div class="col-md-6">
+                <label class="form-label">Semestr</label>
+                <select name="semestr_id" class="form-control">
+                    <option value="">— Brak (bez przypisania) —</option>
+                    @foreach($semestry as $sem)
+                        <option value="{{ $sem->id }}" {{ $przedmiot->semestr_id == $sem->id ? 'selected' : '' }}>
+                            {{ $sem->nazwa }} {{ $sem->rok_akademicki ? '(' . $sem->rok_akademicki . ')' : '' }} {{ $sem->czy_aktywny ? '★ (Aktywny)' : '' }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
         </div>
         <div class="mt-4">
             <button class="btn btn-success"><i class="bi bi-check-lg"></i> Zapisz zmiany</button>

@@ -15,6 +15,7 @@ protected $fillable = [
     'sala_id',
     'kierunek_id',
     'grupa_id',
+    'semestr_id',
     'dzien',
     'od',
     'do'
@@ -38,4 +39,9 @@ protected $fillable = [
 {
     return $this->belongsTo(Grupa::class);
 }
+
+    public function semestr()
+    {
+        return $this->belongsTo(Semestr::class);
+    }
 }
