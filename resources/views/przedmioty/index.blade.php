@@ -32,9 +32,9 @@
             <div class="col-md-3">
                 <label class="form-label">Filtruj po semestrze</label>
                 <select name="semestr_id" class="form-control">
-                    <option value="">Wszystkie semestry</option>
+                    <option value="all" {{ (isset($wybranySemestrId) && $wybranySemestrId === 'all') ? 'selected' : '' }}>Wszystkie semestry</option>
                     @foreach($semestry as $sem)
-                        <option value="{{ $sem->id }}" {{ request('semestr_id') == $sem->id ? 'selected' : '' }}>
+                        <option value="{{ $sem->id }}" {{ (isset($wybranySemestrId) && $wybranySemestrId == $sem->id) ? 'selected' : '' }}>
                             {{ $sem->nazwa }} {{ $sem->czy_aktywny ? '★ (Aktywny)' : '' }}
                         </option>
                     @endforeach

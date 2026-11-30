@@ -39,12 +39,18 @@ class SemestrController extends Controller
             'data_zakonczenia' => 'nullable|date|after_or_equal:data_rozpoczecia',
         ]);
 
+        $czyAktywny = $request->has('czy_aktywny');
+
+        if ($czyAktywny) {
+            Semestr::query()->update(['czy_aktywny' => false]);
+        }
+
         Semestr::create([
             'nazwa' => $request->nazwa,
             'rok_akademicki' => $request->rok_akademicki,
             'data_rozpoczecia' => $request->data_rozpoczecia,
             'data_zakonczenia' => $request->data_zakonczenia,
-            'czy_aktywny' => $request->has('czy_aktywny'),
+            'czy_aktywny' => $czyAktywny,
             'czy_zarchiwizowany' => false,
         ]);
 
@@ -82,16 +88,34 @@ class SemestrController extends Controller
             'data_zakonczenia' => 'nullable|date|after_or_equal:data_rozpoczecia',
         ]);
 
+        $czyAktywny = $request->has('czy_aktywny');
+
+        if ($czyAktywny) {
+            Semestr::where('id', '!=', $semestr->id)->update(['czy_aktywny' => false]);
+        }
+
         $semestr->update([
             'nazwa' => $request->nazwa,
             'rok_akademicki' => $request->rok_akademicki,
             'data_rozpoczecia' => $request->data_rozpoczecia,
             'data_zakonczenia' => $request->data_zakonczenia,
-            'czy_aktywny' => $request->has('czy_aktywny'),
+            'czy_aktywny' => $czyAktywny,
             'czy_zarchiwizowany' => $request->has('czy_zarchiwizowany'),
         ]);
 
         return redirect()->route('semestry.index')->with('success', 'Semestr został zaktualizowany.');
+    }
+
+    /**
+     * Set the specified semester as active.
+     */
+    public function ustawAktywny(string $id)
+    {
+        $semestr = Semestr::findOrFail($id);
+        $semestr->ustawJakoAktywny();
+
+        return redirect()->route('semestry.index')
+            ->with('success', 'Semestr "' . $semestr->nazwa . '" został pomyślnie ustawiony jako aktywny.');
     }
 
     /**

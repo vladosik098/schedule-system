@@ -80,15 +80,20 @@ public function index()
         $wykladowca = Wykladowca::findOrFail($id);
 
         $query = $wykladowca->przedmioty();
+        $aktywnySemestr = Semestr::getAktywny();
 
-        if ($request->filled('semestr_id')) {
-            $query->where('semestr_id', $request->semestr_id);
+        if ($request->has('semestr_id')) {
+            if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+                $query->where('semestr_id', $request->semestr_id);
+            }
+        } elseif ($aktywnySemestr) {
+            $query->where('semestr_id', $aktywnySemestr->id);
         }
 
         $zajecia = $query->with(['grupa', 'sala', 'semestr'])->get();
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
-        return view('wykladowcy.plan', compact('wykladowca', 'zajecia', 'semestry'));
+        return view('wykladowcy.plan', compact('wykladowca', 'zajecia', 'semestry', 'aktywnySemestr'));
     }
 
     public function exportPdf(Request $request, $id)

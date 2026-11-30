@@ -28,4 +28,15 @@ class Semestr extends Model
     {
         return $this->hasMany(Przedmiot::class);
     }
+
+    public static function getAktywny()
+    {
+        return static::where('czy_aktywny', true)->first();
+    }
+
+    public function ustawJakoAktywny()
+    {
+        static::where('id', '!=', $this->id)->update(['czy_aktywny' => false]);
+        $this->update(['czy_aktywny' => true, 'czy_zarchiwizowany' => false]);
+    }
 }

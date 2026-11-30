@@ -82,15 +82,20 @@ class GrupaController extends Controller
         $grupa = Grupa::findOrFail($id);
 
         $query = Przedmiot::where('grupa_id', $id);
+        $aktywnySemestr = Semestr::getAktywny();
 
-        if ($request->filled('semestr_id')) {
-            $query->where('semestr_id', $request->semestr_id);
+        if ($request->has('semestr_id')) {
+            if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+                $query->where('semestr_id', $request->semestr_id);
+            }
+        } elseif ($aktywnySemestr) {
+            $query->where('semestr_id', $aktywnySemestr->id);
         }
 
         $zajecia = $query->with(['wykladowca', 'sala', 'semestr'])->get();
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
-        return view('grupy.plan', compact('grupa', 'zajecia', 'semestry'));
+        return view('grupy.plan', compact('grupa', 'zajecia', 'semestry', 'aktywnySemestr'));
     }
 
     public function exportPdf(Request $request, $id)

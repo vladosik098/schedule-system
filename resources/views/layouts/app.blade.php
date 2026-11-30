@@ -438,9 +438,20 @@
             <span style="margin:0 .4rem;color:#334155;">›</span>
             <span class="current">@yield('breadcrumb', 'Dashboard')</span>
         </div>
-        <div class="topbar-badge">
-            <i class="bi bi-circle-fill" style="color:#10b981;font-size:.45rem;"></i>
-            Administrator
+        <div class="d-flex align-items-center gap-3">
+            @php
+                $topbarAktywnySemestr = \App\Models\Semestr::getAktywny();
+            @endphp
+            @if($topbarAktywnySemestr)
+                <a href="{{ route('semestry.index') }}" class="topbar-badge text-decoration-none" style="background:rgba(99,102,241,.15);border:1px solid #4f46e5;color:#c7d2fe;" title="Aktualnie aktywny semestr">
+                    <i class="bi bi-calendar2-check-fill" style="color:#818cf8;"></i>
+                    <span>{{ $topbarAktywnySemestr->nazwa }}</span>
+                </a>
+            @endif
+            <div class="topbar-badge">
+                <i class="bi bi-circle-fill" style="color:#10b981;font-size:.45rem;"></i>
+                Administrator
+            </div>
         </div>
     </header>
 

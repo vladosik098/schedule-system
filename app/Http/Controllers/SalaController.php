@@ -92,15 +92,20 @@ public function destroy($id)
         $sala = Sala::findOrFail($id);
 
         $query = Przedmiot::where('sala_id', $id);
+        $aktywnySemestr = Semestr::getAktywny();
 
-        if ($request->filled('semestr_id')) {
-            $query->where('semestr_id', $request->semestr_id);
+        if ($request->has('semestr_id')) {
+            if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+                $query->where('semestr_id', $request->semestr_id);
+            }
+        } elseif ($aktywnySemestr) {
+            $query->where('semestr_id', $aktywnySemestr->id);
         }
 
         $zajecia = $query->with(['wykladowca', 'grupa', 'semestr'])->get();
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
-        return view('sale.plan', compact('sala', 'zajecia', 'semestry'));
+        return view('sale.plan', compact('sala', 'zajecia', 'semestry', 'aktywnySemestr'));
     }
 
     public function exportPdf(Request $request, $id)

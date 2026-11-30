@@ -17,38 +17,45 @@ class PrzedmiotController extends Controller
     /**
      * Display a listing of the resource.
      */
-public function index()
+public function index(Request $request)
 {
     $przedmioty = Przedmiot::with(['wykladowca', 'sala', 'kierunek', 'grupa', 'semestr']);
+    $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
+    $aktywnySemestr = Semestr::getAktywny();
 
-    if (request('dzien')) {
+    $wybranySemestrId = null;
+    if ($request->has('semestr_id')) {
+        if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+            $wybranySemestrId = $request->semestr_id;
+            $przedmioty->where('semestr_id', $wybranySemestrId);
+        } elseif ($request->semestr_id === 'all') {
+            $wybranySemestrId = 'all';
+        }
+    } elseif ($aktywnySemestr) {
+        $wybranySemestrId = $aktywnySemestr->id;
+        $przedmioty->where('semestr_id', $aktywnySemestr->id);
+    }
+
+    if ($request->filled('dzien')) {
         $przedmioty->where(
             'dzien',
-            request('dzien')
+            $request->dzien
         );
     }
 
-    if (request('szukaj')) {
+    if ($request->filled('szukaj')) {
         $przedmioty->where(
             'nazwa',
             'like',
-            '%' . request('szukaj') . '%'
-        );
-    }
-
-    if (request('semestr_id')) {
-        $przedmioty->where(
-            'semestr_id',
-            request('semestr_id')
+            '%' . $request->szukaj . '%'
         );
     }
 
     $przedmioty = $przedmioty->get();
-    $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
     return view(
         'przedmioty.index',
-        compact('przedmioty', 'semestry')
+        compact('przedmioty', 'semestry', 'aktywnySemestr', 'wybranySemestrId')
     );
 }
     /**
@@ -352,12 +359,19 @@ public function exportPdf(Request $request)
     if ($request->filled('szukaj')) {
         $query->where('nazwa', 'like', '%' . $request->szukaj . '%');
     }
-    if ($request->filled('semestr_id')) {
-        $query->where('semestr_id', $request->semestr_id);
+    $aktywnySemestr = Semestr::getAktywny();
+    $semestr = null;
+    if ($request->has('semestr_id')) {
+        if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+            $query->where('semestr_id', $request->semestr_id);
+            $semestr = Semestr::find($request->semestr_id);
+        }
+    } elseif ($aktywnySemestr) {
+        $query->where('semestr_id', $aktywnySemestr->id);
+        $semestr = $aktywnySemestr;
     }
 
     $zajecia = $query->orderBy('dzien')->orderBy('od')->get();
-    $semestr = $request->filled('semestr_id') ? Semestr::find($request->semestr_id) : null;
 
     $pdf = Pdf::loadView('pdf.plan', [
         'tytul' => 'Plan Zajęć',
