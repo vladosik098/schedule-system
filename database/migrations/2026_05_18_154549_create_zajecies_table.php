@@ -11,28 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('zajecies', function (Blueprint $table) {
+        if (!Schema::hasTable('zajecies')) {
+            Schema::create('zajecies', function (Blueprint $table) {
+                $table->id();
 
-            $table->id();
+                $table->foreignId('wykladowca_id')
+                    ->constrained()
+                    ->onDelete('cascade');
 
-            $table->foreignId('wykladowca_id')
-                ->constrained()
-                ->onDelete('cascade');
-
-            $table->string('przedmiot');
-
-            $table->string('grupa');
-
-            $table->string('sala');
-
-            $table->string('dzien');
-
-            $table->time('godzina_od');
-
-            $table->time('godzina_do');
-
-            $table->timestamps();
-        });
+                $table->string('przedmiot');
+                $table->string('grupa');
+                $table->string('sala');
+                $table->string('dzien');
+                $table->time('godzina_od');
+                $table->time('godzina_do');
+                $table->timestamps();
+            });
+        }
     }
 
     /**
