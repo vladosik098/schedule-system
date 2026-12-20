@@ -5,6 +5,7 @@ Aplikacja webowa wspomagająca zarządzanie harmonogramem zajęć akademickich, 
 **Zespół nr T4:**
 - Vladyslav Slavinskyi
 - Snizhana Barchukova *(pełniąca obowiązki lidera zespołu)*
+- Vadym Volynets
 
 ---
 
