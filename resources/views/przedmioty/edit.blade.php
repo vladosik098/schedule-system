@@ -32,9 +32,11 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label">Grupa</label>
-                <select name="grupa_id" class="form-control">
+                <select name="grupa_id" id="grupa_select" class="form-control" onchange="checkCapacity()">
                     @foreach($grupy as $g)
-                        <option value="{{ $g->id }}" {{ $przedmiot->grupa_id == $g->id ? 'selected' : '' }}>{{ $g->nazwa }}</option>
+                        <option value="{{ $g->id }}" data-studenci="{{ $g->liczba_studentow ?? '' }}" {{ $przedmiot->grupa_id == $g->id ? 'selected' : '' }}>
+                            {{ $g->nazwa }} {{ $g->liczba_studentow ? '(' . $g->liczba_studentow . ' os.)' : '' }}
+                        </option>
                     @endforeach
                 </select>
             </div>
@@ -66,11 +68,16 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label">Sala</label>
-                <select name="sala_id" class="form-control">
+                <select name="sala_id" id="sala_select" class="form-control" onchange="checkCapacity()">
                     @foreach($sale as $s)
-                        <option value="{{ $s->id }}" {{ $przedmiot->sala_id == $s->id ? 'selected' : '' }}>{{ $s->nazwa }}</option>
+                        <option value="{{ $s->id }}" data-pojemnosc="{{ $s->pojemnosc ?? '' }}" {{ $przedmiot->sala_id == $s->id ? 'selected' : '' }}>
+                            {{ $s->nazwa }} {{ $s->pojemnosc ? '(poj. ' . $s->pojemnosc . ')' : '' }}
+                        </option>
                     @endforeach
                 </select>
+                <div id="capacity_warning" class="mt-2" style="display:none;color:#fbbf24;font-size:.82rem;">
+                    <i class="bi bi-exclamation-triangle-fill"></i> <span id="capacity_warning_text"></span>
+                </div>
             </div>
             <div class="col-md-6">
                 <label class="form-label">Kierunek</label>
@@ -123,5 +130,20 @@ function toggleZastepca() {
     var status = document.getElementById('status_select').value;
     document.getElementById('zastepca_wrap').style.display = (status === 'Zastępstwo') ? 'block' : 'none';
 }
+function checkCapacity() {
+    var gOpt = document.getElementById('grupa_select').selectedOptions[0];
+    var sOpt = document.getElementById('sala_select').selectedOptions[0];
+    var studenci = parseInt(gOpt ? gOpt.getAttribute('data-studenci') : '', 10);
+    var pojemnosc = parseInt(sOpt ? sOpt.getAttribute('data-pojemnosc') : '', 10);
+    var warn = document.getElementById('capacity_warning');
+    var warnText = document.getElementById('capacity_warning_text');
+    if (studenci && pojemnosc && studenci > pojemnosc) {
+        warnText.textContent = 'Uwaga: grupa ma ' + studenci + ' studentów, a sala mieści tylko ' + pojemnosc + ' osób.';
+        warn.style.display = 'block';
+    } else {
+        warn.style.display = 'none';
+    }
+}
+document.addEventListener('DOMContentLoaded', checkCapacity);
 </script>
 @endsection

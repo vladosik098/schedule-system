@@ -26,6 +26,10 @@
                 @endforeach
             </select>
         </div>
+        <div class="mb-4">
+            <label class="form-label">Liczba studentów</label>
+            <input type="number" name="liczba_studentow" min="1" class="form-control" value="{{ $grupa->liczba_studentow }}" placeholder="np. 25">
+        </div>
         <button class="btn btn-success"><i class="bi bi-check-lg"></i> Zapisz</button>
     </form>
 </div>

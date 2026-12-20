@@ -18,6 +18,7 @@
             <tr>
                 <th>Grupa</th>
                 <th>Kierunek</th>
+                <th>Liczba studentów</th>
                 <th style="width:220px;">Akcje</th>
             </tr>
         </thead>
@@ -26,6 +27,7 @@
             <tr>
                 <td>{{ $g->nazwa }}</td>
                 <td>{{ $g->kierunek->nazwa }}</td>
+                <td>{{ $g->liczba_studentow ?? '—' }}</td>
                 <td>
                     <a href="{{ route('grupy.plan', $g->id) }}" class="btn btn-info btn-sm">Plan grupy</a>
                     <a href="{{ route('grupy.edit', $g->id) }}" class="btn btn-warning btn-sm">Edit</a>

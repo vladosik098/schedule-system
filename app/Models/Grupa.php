@@ -8,7 +8,7 @@ use App\Models\Kierunek;
 class Grupa extends Model
 {
     protected $table = 'grupy';
-    protected $fillable = ['nazwa', 'kierunek_id'];
+    protected $fillable = ['nazwa', 'kierunek_id', 'liczba_studentow'];
 
     public function kierunek()
     {

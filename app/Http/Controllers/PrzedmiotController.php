@@ -170,6 +170,16 @@ public function store(Request $request)
     'do' => $request->do,
 ]);
 
+    $grupa = $request->grupa_id ? Grupa::find($request->grupa_id) : null;
+    $sala = $request->sala_id ? Sala::find($request->sala_id) : null;
+
+    if ($grupa && $sala && $grupa->liczba_studentow && $sala->pojemnosc && $grupa->liczba_studentow > $sala->pojemnosc) {
+        return redirect()->route('przedmioty.index')->with(
+            'warning',
+            "Uwaga: Liczebność grupy {$grupa->nazwa} ({$grupa->liczba_studentow} os.) przekracza pojemność sali {$sala->nazwa} ({$sala->pojemnosc} miejsc)!"
+        );
+    }
+
     return redirect()->route('przedmioty.index');
 }
 
@@ -332,6 +342,16 @@ public function update(Request $request, $id)
 
         'do' => $request->do,
     ]);
+
+    $grupa = $request->grupa_id ? Grupa::find($request->grupa_id) : null;
+    $sala = $request->sala_id ? Sala::find($request->sala_id) : null;
+
+    if ($grupa && $sala && $grupa->liczba_studentow && $sala->pojemnosc && $grupa->liczba_studentow > $sala->pojemnosc) {
+        return redirect()->route('przedmioty.index')->with(
+            'warning',
+            "Uwaga: Liczebność grupy {$grupa->nazwa} ({$grupa->liczba_studentow} os.) przekracza pojemność sali {$sala->nazwa} ({$sala->pojemnosc} miejsc)!"
+        );
+    }
 
     return redirect()->route('przedmioty.index');
 }

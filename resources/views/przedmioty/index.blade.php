@@ -6,6 +6,12 @@
 <div class="page-title">Lista przedmiotów</div>
 <div class="page-subtitle">Zarządzaj planem zajęć</div>
 
+@if(session('warning'))
+<div class="alert alert-warning mt-3 mb-3" style="background:rgba(245,158,11,.15);border:1px solid #f59e0b;color:#fcd34d;border-radius:8px;">
+    <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ session('warning') }}
+</div>
+@endif
+
 <div class="page-toolbar d-flex gap-2">
     <a href="{{ route('przedmioty.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Dodaj przedmiot</a>
     <a href="{{ route('przedmioty.export-pdf', request()->query()) }}" class="btn btn-danger"><i class="bi bi-file-earmark-pdf"></i> Eksportuj do PDF</a>
@@ -86,7 +92,14 @@
                         </div>
                     @endif
                 </td>
-                <td>{{ $p->sala->nazwa }}</td>
+                <td>
+                    {{ $p->sala->nazwa }}
+                    @if($p->grupa && $p->sala && $p->grupa->liczba_studentow && $p->sala->pojemnosc && $p->grupa->liczba_studentow > $p->sala->pojemnosc)
+                        <div style="font-size:.74rem;color:#fbbf24;">
+                            <i class="bi bi-exclamation-triangle"></i> Za mała sala ({{ $p->grupa->liczba_studentow }}/{{ $p->sala->pojemnosc }})
+                        </div>
+                    @endif
+                </td>
                 <td>{{ $p->kierunek->nazwa }}</td>
                 <td>
                     @if($p->semestr)
