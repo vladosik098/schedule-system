@@ -1,58 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# System do planowania zajęć na uczelni
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikacja webowa wspomagająca zarządzanie harmonogramem zajęć akademickich, zasobami uczelni (wykładowcy, sale, grupy, kierunki) oraz semestrami, wraz z publicznym widokiem planu dla studentów oraz eksportem do PDF i iCalendar (`.ics`).
 
-## About Laravel
+**Zespół nr T4:**
+- Vladyslav Slavinskyi
+- Snizhana Barchukova *(pełniąca obowiązki lidera zespołu)*
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Główne funkcjonalności
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Zarządzanie strukturą uczelni (CRUD):**
+  - **Kierunki studiów** (`/kierunki`)
+  - **Grupy dziekańskie** (`/grupy`) wraz z przypisaniem do kierunku oraz określeniem liczebności studentów (`liczba_studentow`)
+  - **Wykładowcy** (`/wykladowcy`) oraz harmonogram ich **dostępności czasowej** (`/wykladowcy/{id}/dostepnosc`)
+  - **Sale dydaktyczne** (`/sale`) wraz z określeniem budynku oraz pojemności (`pojemnosc`)
+- **Zarządzanie semestrami (`/semestry`):**
+  - Tworzenie, edycja i usuwanie semestrów z datami rozpoczęcia i zakończenia
+  - Ustawianie **aktywnego semestru** (domyślny kontekst w widokach planów oraz wskaźnik w górnym pasku)
+  - **Archiwizacja** zakończonych semestrów oraz przywracanie ich z archiwum
+- **Planowanie przedmiotów i zajęć (`/przedmioty`):**
+  - Przypisywanie przedmiotów do semestru, grupy, kierunku, wykładowcy oraz sali
+  - Wyszukiwanie po nazwie, filtrowanie po dniu tygodnia oraz semestrze
+  - Kopiowanie istniejących wpisów planu
+  - Walidacja dostępności wykładowcy, zajętości sali oraz **ostrzeżenia o przekroczeniu pojemności sali**
+  - Obsługa statusów zajęć: `Normalne`, `Zastępstwo` (z przypisaniem wykładowcy zastępczego) oraz `Odwołane` wraz z uwagami
+- **Wykrywanie konfliktów (`/konflikty`):**
+  - Automatyczne wykrywanie kolizji sal, wykładowców i grup w tym samym czasie i semestrze z bezpośrednim przejściem do edycji
+- **Raport obciążenia dydaktycznego (`/raporty/obciazenie`):**
+  - Zestawienie tygodniowej liczby godzin wykładów i laboratoriów dla każdego wykładowcy (z wyłączeniem zajęć odwołanych)
+- **Widoki planów i eksport danych:**
+  - Indywidualne plany wykładowców (`/wykladowcy/{id}/plan`), grup (`/grupy/{id}/plan`) oraz sal (`/sale/{id}/plan`)
+  - **Publiczny widok planu dla studentów** (`/plan`) bez opcji administracyjnych, przystosowany do urządzeń mobilnych
+  - **Eksport do PDF** (`barryvdh/laravel-dompdf`) z obsługą polskich znaków
+  - **Eksport do iCalendar (`.ics`)** umożliwiający import planu do Google Calendar, Apple Calendar i Outlooka
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Technologie
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** PHP 8.4, Laravel 13
+- **Frontend:** Blade Templates, Bootstrap 5.3, Bootstrap Icons
+- **Baza danych:** MySQL
+- **Biblioteki zewnętrzne:** `barryvdh/laravel-dompdf` (generowanie PDF)
+- **Środowisko lokalne:** Laragon (Apache/Nginx, MySQL, PHP)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Instalacja i uruchomienie lokalne
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Sklonuj repozytorium lub rozpakuj kod źródłowy:**
+   ```bash
+   git clone https://github.com/vladosik098/schedule-system.git
+   cd schedule-system
+   ```
 
-```bash
-composer require laravel/boost --dev
+2. **Zainstaluj zależności PHP (Composer):**
+   ```bash
+   composer install
+   ```
 
-php artisan boost:install
-```
+3. **Skonfiguruj plik środowiskowy `.env`:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Uzupełnij dane połączenia z bazą danych MySQL w pliku `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=plan_zajec
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. **Uruchom migracje bazy danych:**
+   ```bash
+   php artisan migrate
+   ```
 
-## Contributing
+5. **Uruchom serwer deweloperski:**
+   ```bash
+   php artisan serve
+   ```
+   Aplikacja będzie dostępna pod adresem `http://127.0.0.1:8000` (panel główny) oraz `http://127.0.0.1:8000/plan` (publiczny widok dla studentów).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Główne ścieżki aplikacji
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Ścieżka | Opis |
+| :--- | :--- |
+| `/` | Panel główny administratora (Dashboard) |
+| `/przedmioty` | Lista przedmiotów z wyszukiwaniem, filtrami i eksportem PDF |
+| `/semestry` | Zarządzanie semestrami, aktywnym semestrem i archiwum |
+| `/wykladowcy` | Lista wykładowców, ich dostępność i plany zajęć |
+| `/grupy` | Lista grup dziekańskich i ich plany zajęć |
+| `/sale` | Lista sal dydaktycznych i ich plany zajęć |
+| `/kierunki` | Lista kierunków studiów |
+| `/konflikty` | Raport wykrytych konfliktów w planie zajęć |
+| `/raporty/obciazenie` | Raport obciążenia dydaktycznego wykładowców (pensum) |
+| `/plan` | Publiczny widok planu zajęć dla studentów |
