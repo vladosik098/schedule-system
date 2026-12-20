@@ -66,9 +66,26 @@
         <tbody>
             @foreach($przedmioty as $p)
             <tr>
-                <td style="font-weight:500;">{{ $p->nazwa }}</td>
+                <td style="font-weight:500;">
+                    <span style="{{ $p->status === 'Odwołane' ? 'text-decoration:line-through;color:#64748b;' : '' }}">{{ $p->nazwa }}</span>
+                    @if($p->status === 'Odwołane')
+                        <span class="badge ms-1" style="background:rgba(239,68,68,.2);color:#f87171;">Odwołane</span>
+                    @elseif($p->status === 'Zastępstwo')
+                        <span class="badge ms-1" style="background:rgba(245,158,11,.2);color:#fbbf24;">Zastępstwo</span>
+                    @endif
+                    @if($p->uwagi)
+                        <div style="font-size:.75rem;color:#94a3b8;">{{ $p->uwagi }}</div>
+                    @endif
+                </td>
                 <td><span style="background:rgba(99,102,241,.2);color:#a5b4fc;padding:.2rem .55rem;border-radius:5px;font-size:.75rem;font-weight:600;">{{ $p->typ }}</span></td>
-                <td>{{ $p->wykladowca->imie }} {{ $p->wykladowca->nazwisko }}</td>
+                <td>
+                    {{ $p->wykladowca->imie }} {{ $p->wykladowca->nazwisko }}
+                    @if($p->status === 'Zastępstwo' && $p->zastepca)
+                        <div style="font-size:.75rem;color:#fbbf24;">
+                            <i class="bi bi-arrow-right-short"></i> Zastępca: {{ $p->zastepca->imie }} {{ $p->zastepca->nazwisko }}
+                        </div>
+                    @endif
+                </td>
                 <td>{{ $p->sala->nazwa }}</td>
                 <td>{{ $p->kierunek->nazwa }}</td>
                 <td>

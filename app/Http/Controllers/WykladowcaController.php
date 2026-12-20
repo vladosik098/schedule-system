@@ -90,7 +90,7 @@ public function index()
             $query->where('semestr_id', $aktywnySemestr->id);
         }
 
-        $zajecia = $query->with(['grupa', 'sala', 'semestr'])->get();
+        $zajecia = $query->with(['grupa', 'sala', 'semestr', 'zastepca'])->get();
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
         return view('wykladowcy.plan', compact('wykladowca', 'zajecia', 'semestry', 'aktywnySemestr'));

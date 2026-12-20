@@ -91,10 +91,37 @@
                     @endforeach
                 </select>
             </div>
+            <div class="col-md-6">
+                <label class="form-label">Status zajęć</label>
+                <select name="status" id="status_select" class="form-control" onchange="toggleZastepca()">
+                    <option value="Normalne" {{ ($przedmiot->status ?? 'Normalne') == 'Normalne' ? 'selected' : '' }}>Normalne</option>
+                    <option value="Zastępstwo" {{ $przedmiot->status == 'Zastępstwo' ? 'selected' : '' }}>Zastępstwo</option>
+                    <option value="Odwołane" {{ $przedmiot->status == 'Odwołane' ? 'selected' : '' }}>Odwołane</option>
+                </select>
+            </div>
+            <div class="col-md-6" id="zastepca_wrap" style="display:{{ $przedmiot->status == 'Zastępstwo' ? 'block' : 'none' }};">
+                <label class="form-label">Wykładowca zastępczy</label>
+                <select name="zastepca_id" class="form-control">
+                    <option value="">— Wybierz zastępcę —</option>
+                    @foreach($wykladowcy as $w)
+                        <option value="{{ $w->id }}" {{ $przedmiot->zastepca_id == $w->id ? 'selected' : '' }}>{{ $w->imie }} {{ $w->nazwisko }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Uwagi (opcjonalnie)</label>
+                <input type="text" name="uwagi" class="form-control" value="{{ $przedmiot->uwagi }}" placeholder="np. Powód odwołania lub zastępstwa">
+            </div>
         </div>
         <div class="mt-4">
             <button class="btn btn-success"><i class="bi bi-check-lg"></i> Zapisz zmiany</button>
         </div>
     </form>
 </div>
+<script>
+function toggleZastepca() {
+    var status = document.getElementById('status_select').value;
+    document.getElementById('zastepca_wrap').style.display = (status === 'Zastępstwo') ? 'block' : 'none';
+}
+</script>
 @endsection

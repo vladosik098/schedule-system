@@ -116,9 +116,21 @@
         <tbody>
             @forelse($zajecia as $z)
             <tr>
-                <td><strong>{{ $z->nazwa }}</strong></td>
+                <td>
+                    <strong style="{{ $z->status === 'Odwołane' ? 'text-decoration:line-through;color:#64748b;' : '' }}">{{ $z->nazwa }}</strong>
+                    @if($z->status === 'Odwołane')
+                        <div style="color:#dc2626;font-size:8px;font-weight:bold;">[ODWOŁANE]</div>
+                    @elseif($z->status === 'Zastępstwo')
+                        <div style="color:#d97706;font-size:8px;font-weight:bold;">[ZASTĘPSTWO]</div>
+                    @endif
+                </td>
                 <td><span class="badge">{{ $z->typ }}</span></td>
-                <td>{{ $z->wykladowca ? $z->wykladowca->imie . ' ' . $z->wykladowca->nazwisko : '—' }}</td>
+                <td>
+                    {{ $z->wykladowca ? $z->wykladowca->imie . ' ' . $z->wykladowca->nazwisko : '—' }}
+                    @if($z->status === 'Zastępstwo' && $z->zastepca)
+                        <div style="font-size:8px;color:#d97706;">Zastępca: {{ $z->zastepca->imie }} {{ $z->zastepca->nazwisko }}</div>
+                    @endif
+                </td>
                 <td>{{ $z->grupa ? $z->grupa->nazwa : '—' }}</td>
                 <td>{{ $z->sala ? $z->sala->nazwa : '—' }}</td>
                 <td>{{ $z->dzien }}</td>

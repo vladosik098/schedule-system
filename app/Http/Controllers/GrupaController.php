@@ -92,7 +92,7 @@ class GrupaController extends Controller
             $query->where('semestr_id', $aktywnySemestr->id);
         }
 
-        $zajecia = $query->with(['wykladowca', 'sala', 'semestr'])->get();
+        $zajecia = $query->with(['wykladowca', 'zastepca', 'sala', 'semestr'])->get();
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
         return view('grupy.plan', compact('grupa', 'zajecia', 'semestry', 'aktywnySemestr'));

@@ -102,7 +102,7 @@ public function destroy($id)
             $query->where('semestr_id', $aktywnySemestr->id);
         }
 
-        $zajecia = $query->with(['wykladowca', 'grupa', 'semestr'])->get();
+        $zajecia = $query->with(['wykladowca', 'zastepca', 'grupa', 'semestr'])->get();
         $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
 
         return view('sale.plan', compact('sala', 'zajecia', 'semestry', 'aktywnySemestr'));

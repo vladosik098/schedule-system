@@ -19,7 +19,7 @@ class PrzedmiotController extends Controller
      */
 public function index(Request $request)
 {
-    $przedmioty = Przedmiot::with(['wykladowca', 'sala', 'kierunek', 'grupa', 'semestr']);
+    $przedmioty = Przedmiot::with(['wykladowca', 'zastepca', 'sala', 'kierunek', 'grupa', 'semestr']);
     $semestry = Semestr::orderBy('data_rozpoczecia', 'desc')->get();
     $aktywnySemestr = Semestr::getAktywny();
 
@@ -156,6 +156,12 @@ public function store(Request $request)
     'grupa_id' => $request->grupa_id,
 
     'semestr_id' => $request->semestr_id,
+
+    'status' => $request->input('status', 'Normalne'),
+
+    'zastepca_id' => $request->input('status') === 'Zastępstwo' ? $request->zastepca_id : null,
+
+    'uwagi' => $request->uwagi,
 
     'dzien' => $request->dzien,
 
@@ -314,6 +320,12 @@ public function update(Request $request, $id)
 
         'semestr_id' => $request->semestr_id,
 
+        'status' => $request->input('status', 'Normalne'),
+
+        'zastepca_id' => $request->input('status') === 'Zastępstwo' ? $request->zastepca_id : null,
+
+        'uwagi' => $request->uwagi,
+
         'dzien' => $request->dzien,
 
         'od' => $request->od,
@@ -351,7 +363,7 @@ public function copy($id)
 
 public function exportPdf(Request $request)
 {
-    $query = Przedmiot::with(['wykladowca', 'sala', 'kierunek', 'grupa', 'semestr']);
+    $query = Przedmiot::with(['wykladowca', 'zastepca', 'sala', 'kierunek', 'grupa', 'semestr']);
 
     if ($request->filled('dzien')) {
         $query->where('dzien', $request->dzien);

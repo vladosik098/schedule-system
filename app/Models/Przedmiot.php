@@ -16,6 +16,9 @@ protected $fillable = [
     'kierunek_id',
     'grupa_id',
     'semestr_id',
+    'status',
+    'zastepca_id',
+    'uwagi',
     'dzien',
     'od',
     'do'
@@ -43,5 +46,10 @@ protected $fillable = [
     public function semestr()
     {
         return $this->belongsTo(Semestr::class);
+    }
+
+    public function zastepca()
+    {
+        return $this->belongsTo(Wykladowca::class, 'zastepca_id');
     }
 }
