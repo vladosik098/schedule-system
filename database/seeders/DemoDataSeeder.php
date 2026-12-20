@@ -213,6 +213,19 @@ class DemoDataSeeder extends Seeder
                 'od' => '08:45:00',
                 'do' => '13:00:00',
             ],
+            [
+                'nazwa' => 'Seminarium dyplomowe',
+                'typ' => 'Laboratorium',
+                'wykladowca_id' => $wMS->id,
+                'sala_id' => $s200CO->id,
+                'kierunek_id' => $inf->id,
+                'grupa_id' => $gP1->id,
+                'semestr_id' => $sem7->id,
+                'status' => 'Normalne',
+                'dzien' => 'Czwartek',
+                'od' => '10:30:00',
+                'do' => '12:00:00',
+            ],
         ];
 
         // 8. Przedmioty – Semestr 6 (Letni 2025/2026 – Archiwalny)

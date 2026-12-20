@@ -58,7 +58,8 @@ class KonfliktController extends Controller
                     continue;
                 }
 
-                if ($a->sala_id && $a->sala_id === $b->sala_id) {
+                $czyZdalna = $a->sala && $a->sala->budynek === 'Tryb zdalny';
+                if ($a->sala_id && $a->sala_id === $b->sala_id && !$czyZdalna) {
                     $wszystkieKonflikty[] = [
                         'typ' => 'sala',
                         'typ_label' => 'Kolizja sali',
