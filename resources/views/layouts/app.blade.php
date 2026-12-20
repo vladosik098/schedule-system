@@ -425,6 +425,11 @@
            class="sidebar-link {{ Request::is('przedmioty*') ? 'active' : '' }}">
             <i class="bi bi-grid-3x3-gap"></i> Przedmioty
         </a>
+
+        <a href="{{ route('konflikty.index') }}"
+           class="sidebar-link {{ Request::is('konflikty*') ? 'active' : '' }}">
+            <i class="bi bi-exclamation-triangle"></i> Konflikty
+        </a>
     </nav>
 </aside>
 

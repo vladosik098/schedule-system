@@ -8,6 +8,7 @@ use App\Http\Controllers\SalaController;
 use App\Http\Controllers\DostepnoscWykladowcyController;
 use App\Http\Controllers\PrzedmiotController;
 use App\Http\Controllers\SemestrController;
+use App\Http\Controllers\KonfliktController;
 
 Route::resource('kierunki', KierunekController::class);
 Route::resource('grupy', GrupaController::class);
@@ -66,4 +67,5 @@ Route::post(
     '/przedmioty/{id}/copy',
     [PrzedmiotController::class, 'copy']
 )->name('przedmioty.copy');
+Route::get('/konflikty', [KonfliktController::class, 'index'])->name('konflikty.index');
 
