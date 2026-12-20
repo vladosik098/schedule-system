@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Wykladowca;
 use App\Models\Semestr;
+use App\Services\IcsGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class WykladowcaController extends Controller
@@ -117,5 +118,29 @@ public function index()
         ]);
 
         return $pdf->download('plan-' . str_replace(' ', '_', $wykladowca->nazwisko) . '.pdf');
+    }
+
+    public function exportIcs(Request $request, $id)
+    {
+        $wykladowca = Wykladowca::findOrFail($id);
+        $query = $wykladowca->przedmioty();
+        $aktywnySemestr = Semestr::getAktywny();
+
+        if ($request->has('semestr_id')) {
+            if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+                $query->where('semestr_id', $request->semestr_id);
+            }
+        } elseif ($aktywnySemestr) {
+            $query->where('semestr_id', $aktywnySemestr->id);
+        }
+
+        $zajecia = $query->with(['grupa', 'sala', 'semestr', 'wykladowca', 'zastepca'])->get();
+        $calName = 'Plan – ' . $wykladowca->imie . ' ' . $wykladowca->nazwisko;
+        $ics = IcsGenerator::generate($zajecia, $calName);
+
+        return response($ics, 200, [
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="plan-' . str_replace(' ', '_', $wykladowca->nazwisko) . '.ics"',
+        ]);
     }
 }

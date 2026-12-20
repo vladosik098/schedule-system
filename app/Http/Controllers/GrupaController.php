@@ -4,6 +4,7 @@ use App\Models\Grupa;
 use App\Models\Kierunek;
 use App\Models\Przedmiot;
 use App\Models\Semestr;
+use App\Services\IcsGenerator;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 use Illuminate\Http\Request;
@@ -119,5 +120,28 @@ class GrupaController extends Controller
         ]);
 
         return $pdf->download('plan-grupa-' . str_replace(' ', '_', $grupa->nazwa) . '.pdf');
+    }
+
+    public function exportIcs(Request $request, $id)
+    {
+        $grupa = Grupa::findOrFail($id);
+        $query = Przedmiot::where('grupa_id', $id);
+        $aktywnySemestr = Semestr::getAktywny();
+
+        if ($request->has('semestr_id')) {
+            if ($request->semestr_id !== 'all' && $request->filled('semestr_id')) {
+                $query->where('semestr_id', $request->semestr_id);
+            }
+        } elseif ($aktywnySemestr) {
+            $query->where('semestr_id', $aktywnySemestr->id);
+        }
+
+        $zajecia = $query->with(['wykladowca', 'zastepca', 'sala', 'grupa', 'semestr'])->get();
+        $ics = IcsGenerator::generate($zajecia, 'Plan grupy – ' . $grupa->nazwa);
+
+        return response($ics, 200, [
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="plan-grupa-' . str_replace(' ', '_', $grupa->nazwa) . '.ics"',
+        ]);
     }
 }

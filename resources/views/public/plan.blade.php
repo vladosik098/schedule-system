@@ -190,10 +190,16 @@
                         {{ $wybranaGrupa->kierunek ? $wybranaGrupa->kierunek->nazwa : '' }}
                     </div>
                 </div>
-                <a href="{{ route('grupy.plan.export-pdf', ['id' => $wybranaGrupa->id, 'semestr_id' => $wybranySemestrId]) }}"
-                   class="btn btn-danger btn-sm">
-                    <i class="bi bi-file-earmark-pdf"></i> Pobierz PDF
-                </a>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('grupy.plan.export-pdf', ['id' => $wybranaGrupa->id, 'semestr_id' => $wybranySemestrId]) }}"
+                       class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-earmark-pdf"></i> Pobierz PDF
+                    </a>
+                    <a href="{{ route('grupy.plan.export-ics', ['id' => $wybranaGrupa->id, 'semestr_id' => $wybranySemestrId]) }}"
+                       class="btn btn-info btn-sm text-white">
+                        <i class="bi bi-calendar-plus"></i> Pobierz (.ics)
+                    </a>
+                </div>
             </div>
         @endif
 

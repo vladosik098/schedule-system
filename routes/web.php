@@ -56,10 +56,14 @@ Route::get('/wykladowcy/{id}/plan', [WykladowcaController::class, 'plan'])
     ->name('wykladowcy.plan');
 Route::get('/wykladowcy/{id}/plan/export-pdf', [WykladowcaController::class, 'exportPdf'])
     ->name('wykladowcy.plan.export-pdf');
+Route::get('/wykladowcy/{id}/plan/export-ics', [WykladowcaController::class, 'exportIcs'])
+    ->name('wykladowcy.plan.export-ics');
 Route::get('/grupy/{id}/plan', [GrupaController::class, 'plan'])
     ->name('grupy.plan');
 Route::get('/grupy/{id}/plan/export-pdf', [GrupaController::class, 'exportPdf'])
     ->name('grupy.plan.export-pdf');
+Route::get('/grupy/{id}/plan/export-ics', [GrupaController::class, 'exportIcs'])
+    ->name('grupy.plan.export-ics');
 Route::get('/sale/{id}/plan', [SalaController::class, 'plan'])
     ->name('sale.plan');
 Route::get('/sale/{id}/plan/export-pdf', [SalaController::class, 'exportPdf'])
