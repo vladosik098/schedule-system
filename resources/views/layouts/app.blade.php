@@ -431,6 +431,11 @@
             <i class="bi bi-exclamation-triangle"></i> Konflikty
         </a>
 
+        <a href="{{ route('raporty.obciazenie') }}"
+           class="sidebar-link {{ Request::is('raporty*') ? 'active' : '' }}">
+            <i class="bi bi-bar-chart-line"></i> Obciążenie (Pensum)
+        </a>
+
         <a href="{{ route('public.plan') }}"
            class="sidebar-link {{ Request::is('plan*') ? 'active' : '' }}">
             <i class="bi bi-mortarboard"></i> Widok studenta

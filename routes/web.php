@@ -10,6 +10,7 @@ use App\Http\Controllers\PrzedmiotController;
 use App\Http\Controllers\SemestrController;
 use App\Http\Controllers\KonfliktController;
 use App\Http\Controllers\PublicPlanController;
+use App\Http\Controllers\RaportController;
 
 Route::resource('kierunki', KierunekController::class);
 Route::resource('grupy', GrupaController::class);
@@ -74,4 +75,5 @@ Route::post(
 )->name('przedmioty.copy');
 Route::get('/konflikty', [KonfliktController::class, 'index'])->name('konflikty.index');
 Route::get('/plan', [PublicPlanController::class, 'index'])->name('public.plan');
+Route::get('/raporty/obciazenie', [RaportController::class, 'obciazenie'])->name('raporty.obciazenie');
 
