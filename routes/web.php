@@ -9,6 +9,7 @@ use App\Http\Controllers\DostepnoscWykladowcyController;
 use App\Http\Controllers\PrzedmiotController;
 use App\Http\Controllers\SemestrController;
 use App\Http\Controllers\KonfliktController;
+use App\Http\Controllers\PublicPlanController;
 
 Route::resource('kierunki', KierunekController::class);
 Route::resource('grupy', GrupaController::class);
@@ -68,4 +69,5 @@ Route::post(
     [PrzedmiotController::class, 'copy']
 )->name('przedmioty.copy');
 Route::get('/konflikty', [KonfliktController::class, 'index'])->name('konflikty.index');
+Route::get('/plan', [PublicPlanController::class, 'index'])->name('public.plan');
 

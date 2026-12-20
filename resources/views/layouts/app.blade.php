@@ -430,6 +430,11 @@
            class="sidebar-link {{ Request::is('konflikty*') ? 'active' : '' }}">
             <i class="bi bi-exclamation-triangle"></i> Konflikty
         </a>
+
+        <a href="{{ route('public.plan') }}"
+           class="sidebar-link {{ Request::is('plan*') ? 'active' : '' }}">
+            <i class="bi bi-mortarboard"></i> Widok studenta
+        </a>
     </nav>
 </aside>
 
